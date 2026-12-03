@@ -1,0 +1,365 @@
+@import url("https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;600;800&display=swap");
+
+/* ---------- Token ---------- */
+:root {
+    /* Palet biru (dari gambar referensi, gelap ke terang) */
+    --blue-900: #03195b;   /* latar halaman */
+    --blue-700: #0b2cb1;   /* kartu, cahaya latar hero */
+    --blue-500: #1951fc;   /* aksen kuat */
+    --blue-400: #3781fc;   /* garis pemisah, aksen */
+    --blue-300: #62b6fb;   /* label (perkiraan dari gambar, swatch ke-5) */
+    --blue-100: #cbe9fd;   /* teks judul, tombol, footer */
+
+    --white: #ffffff;
+
+    --font-display: "Anton", "Impact", "Arial Narrow", sans-serif;
+    --font-body: "Archivo", "Arial", sans-serif;
+
+    --radius-card: 28px;
+    --radius-pill: 999px;
+
+    --space-1: 8px;
+    --space-2: 16px;
+    --space-3: 24px;
+    --space-4: 40px;
+    --space-5: 72px;
+
+    --page: min(1120px, 100% - 2 * var(--space-3));
+}
+
+/* ---------- Dasar ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: var(--font-body);
+    font-size: 1.0625rem;
+    line-height: 1.55;
+    color: var(--white);
+    background: var(--blue-900);
+}
+
+a { color: inherit; }
+
+:focus-visible {
+    outline: 3px solid var(--blue-100);
+    outline-offset: 3px;
+}
+
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+/* ---------- Hero: foto penuh satu layar ---------- */
+.hero {
+    position: relative;
+    display: grid;
+    place-items: center;
+    height: 100svh;
+    min-height: 560px;
+    overflow: hidden;
+    background: radial-gradient(ellipse 70% 60% at 50% 42%, var(--blue-700) 0%, var(--blue-900) 70%);
+}
+
+/* Nama raksasa di belakang foto */
+.hero h1 {
+    position: absolute;
+    top: 50%;
+    left: 0;
+    right: 0;
+    z-index: 1;
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: clamp(7rem, 31vw, 30rem);
+    font-weight: 400;
+    line-height: 0.9;
+    text-align: center;
+    text-transform: uppercase;
+    color: var(--blue-100);
+    text-shadow: 0 0 48px rgba(55, 129, 252, 0.55);
+    transform: translateY(-56%);
+}
+
+/* Foto setinggi layar, pinggirnya memudar ke latar biru */
+.photo {
+    position: relative;
+    z-index: 2;
+    width: min(100%, calc(100svh * 0.5625));
+    height: 100%;
+    margin: 0;
+    -webkit-mask-image:
+        linear-gradient(to right, transparent 0, #000 24%, #000 76%, transparent 100%),
+        linear-gradient(to bottom, #000 68%, transparent 100%);
+    -webkit-mask-composite: source-in;
+    mask-image:
+        linear-gradient(to right, transparent 0, #000 24%, #000 76%, transparent 100%),
+        linear-gradient(to bottom, #000 68%, transparent 100%);
+    mask-composite: intersect;
+    animation: reveal 900ms ease-out both;
+}
+
+.photo img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 30%;
+    filter: brightness(0.8) contrast(1.1) saturate(1.1);
+}
+
+/* Satu gerakan saat halaman dibuka */
+@keyframes reveal {
+    from { opacity: 0; transform: scale(1.04); }
+    to   { opacity: 1; transform: scale(1); }
+}
+
+.hero-meta {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: var(--space-4);
+    z-index: 3;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: var(--space-3);
+    width: var(--page);
+    margin-inline: auto;
+}
+
+.hero-meta p { margin: 0; }
+
+.fullname {
+    margin-bottom: var(--space-2) !important;
+    font-weight: 800;
+}
+
+.study {
+    max-width: 26ch;
+    text-align: right;
+    color: var(--blue-100);
+}
+
+/* ---------- Tombol ---------- */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    padding: 6px 6px 6px var(--space-3);
+    font-weight: 800;
+    font-size: 0.9rem;
+    text-decoration: none;
+    text-transform: uppercase;
+    color: var(--blue-900);
+    background: var(--blue-100);
+    border-radius: var(--radius-pill);
+    transition: background-color 150ms;
+}
+
+.btn:hover { background: var(--white); }
+
+.btn-icon {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    background: var(--blue-900);
+    border-radius: 50%;
+}
+
+.btn-icon::after {
+    content: "";
+    width: 10px;
+    height: 10px;
+    border-top: 3px solid var(--blue-100);
+    border-right: 3px solid var(--blue-100);
+}
+
+/* ---------- Bagian isi ---------- */
+.section {
+    width: var(--page);
+    margin: var(--space-5) auto;
+}
+
+.section h2,
+.table caption {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 6vw, 3.25rem);
+    font-weight: 400;
+    line-height: 1;
+    text-align: left;
+    text-transform: uppercase;
+    color: var(--blue-100);
+}
+
+.section h2 { margin-bottom: var(--space-3); }
+
+/* ---------- Tabel profil ---------- */
+.table {
+    width: 100%;
+    padding: var(--space-3);
+    border-collapse: separate;
+    border-spacing: 0;
+    background: linear-gradient(160deg, var(--blue-700), var(--blue-500));
+    border-radius: var(--radius-card);
+}
+
+.table caption { padding: 0 0 var(--space-3); }
+
+.table th {
+    padding: 0 var(--space-2) var(--space-1) 0;
+    font-size: 0.875rem;
+    font-weight: 600;
+    text-align: left;
+    color: var(--blue-100);
+}
+
+.table td {
+    padding: var(--space-2) var(--space-2) 0 0;
+    vertical-align: top;
+    border-top: 2px solid var(--blue-300);
+}
+
+.table a {
+    font-weight: 800;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 4px;
+}
+
+.table a:hover { color: var(--blue-100); }
+
+/* ---------- Daftar detail ---------- */
+.detail {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.detail > li {
+    display: grid;
+    gap: var(--space-1) var(--space-4);
+    padding: var(--space-3) 0;
+    border-top: 2px solid var(--blue-400);
+}
+
+.detail > li:last-child { border-bottom: 2px solid var(--blue-400); }
+
+.label {
+    font-weight: 800;
+    color: var(--blue-300);
+}
+
+.value { max-width: 60ch; }
+
+/* Riwayat pendidikan berurutan, jadi diberi nomor */
+.timeline {
+    display: grid;
+    gap: var(--space-2);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    counter-reset: tahap;
+}
+
+.timeline li {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    counter-increment: tahap;
+}
+
+.timeline li::before {
+    content: counter(tahap);
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    font-size: 0.875rem;
+    font-weight: 800;
+    color: var(--blue-900);
+    background: var(--blue-100);
+    border-radius: 50%;
+}
+
+/* ---------- Footer ---------- */
+.footer {
+    overflow: hidden;
+    padding: var(--space-4) var(--space-3) 0;
+    color: var(--blue-900);
+    background: var(--blue-100);
+}
+
+.footer-note {
+    width: var(--page);
+    margin: 0 auto;
+    font-weight: 600;
+}
+
+.footer-big {
+    margin: var(--space-3) 0 -0.08em;
+    font-family: var(--font-display);
+    font-size: clamp(7rem, 34vw, 28rem);
+    font-weight: 400;
+    line-height: 0.85;
+    text-align: center;
+    text-transform: uppercase;
+    white-space: nowrap;
+    color: var(--blue-500);
+}
+
+/* ---------- Layar lebar ---------- */
+@media (min-width: 760px) {
+    .detail > li { grid-template-columns: 12rem 1fr; }
+}
+
+/* ---------- Layar kecil ---------- */
+@media (max-width: 759px) {
+    /* Foto selebar layar, nama pindah ke depan foto */
+    .hero h1 {
+        z-index: 3;
+        top: auto;
+        bottom: 24%;
+        transform: none;
+    }
+
+    .hero-meta {
+        flex-direction: column;
+        align-items: flex-start;
+        bottom: var(--space-3);
+    }
+
+    .study { max-width: none; text-align: left; }
+
+    .table, .table tbody, .table tr, .table td { display: block; }
+
+    .table thead {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+    }
+
+    .table td { padding: var(--space-2) 0 0; margin-top: var(--space-2); }
+
+    .table td::before {
+        content: attr(data-label);
+        display: block;
+        font-size: 0.875rem;
+        font-weight: 600;
+        color: var(--blue-100);
+    }
+}
+
+/* ---------- Kurangi gerakan ---------- */
+@media (prefers-reduced-motion: reduce) {
+    .photo { animation: none; }
+    .btn { transition: none; }
+}
