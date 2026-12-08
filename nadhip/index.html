@@ -14,7 +14,10 @@
         </h1>
 
         <figure class="photo">
-            <img src="topeng_nadhip.jpeg" alt="Nadhip memakai topeng putih dengan lukisan bunga biru dan kuning">
+            <button class="photo-toggle" type="button" aria-label="Tampilkan foto tanpa topeng">
+                <img src="topeng_nadhip.jpeg" alt="">
+                <img src="no_mask.jpeg" alt="">
+            </button>
         </figure>
 
         <div class="hero-meta">
@@ -79,5 +82,17 @@
         <p class="footer-big" aria-hidden="true">nadhip</p>
     </footer>
 
+    <script>
+        const photo = document.querySelector(".photo");
+        const photoToggle = document.querySelector(".photo-toggle");
+
+        photoToggle.addEventListener("click", () => {
+            const isUnmasked = photo.classList.toggle("is-unmasked");
+            photoToggle.setAttribute(
+                "aria-label",
+                isUnmasked ? "Tampilkan foto dengan topeng" : "Tampilkan foto tanpa topeng"
+            );
+        });
+    </script>
 </body>
 </html>
