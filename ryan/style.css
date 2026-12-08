@@ -1,0 +1,197 @@
+:root {
+  --tinta: #1F1B3A;
+  --latar: #F3EFFF;
+  --kuning: #FFD93D;
+  --koral: #FF7A6B;
+  --mint: #5ED6C4;
+  --ungu: #8B6CFF;
+  --biru: #6CB8FF;
+  --radius: 22px;
+  --garis: 3px solid var(--tinta);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: "Nunito", system-ui, sans-serif;
+  font-size: 1rem;
+  line-height: 1.65;
+  color: var(--tinta);
+  background-color: var(--latar);
+  background-image: radial-gradient(var(--ungu) 1.2px, transparent 1.2px);
+  background-size: 26px 26px;
+  background-attachment: fixed;
+}
+
+h1, h2 {
+  font-family: "Baloo 2", "Nunito", sans-serif;
+  line-height: 1.15;
+}
+
+/* ---------- Header ---------- */
+.hero {
+  max-width: 960px;
+  margin: 32px auto 0;
+  padding: 36px 32px;
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  background: var(--ungu);
+  color: #fff;
+  border: var(--garis);
+  border-radius: 32px;
+  box-shadow: 8px 8px 0 var(--tinta);
+  position: relative;
+  overflow: hidden;
+}
+
+.hero::before,
+.hero::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  z-index: 0;
+}
+.hero::before { width: 180px; height: 180px; background: var(--koral); right: -50px; top: -60px; }
+.hero::after  { width: 110px; height: 110px; background: var(--kuning); right: 90px; bottom: -50px; }
+
+.foto {
+  position: relative;
+  z-index: 1;
+  flex-shrink: 0;
+  width: 170px;
+  height: 170px;
+  border: var(--garis);
+  border-radius: 50% 50% 50% 12%;
+  box-shadow: 6px 6px 0 var(--mint);
+  overflow: hidden;
+  background: var(--kuning);
+}
+.foto img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+.identitas { position: relative; z-index: 1; }
+.identitas h1 { font-size: clamp(1.9rem, 5vw, 3rem); font-weight: 700; }
+.status {
+  display: inline-block;
+  margin-top: 12px;
+  padding: 4px 16px;
+  background: var(--kuning);
+  color: var(--tinta);
+  font-weight: 800;
+  border: var(--garis);
+  border-radius: 999px;
+}
+
+/* ---------- Main ---------- */
+.konten {
+  max-width: 960px;
+  margin: 32px auto;
+  padding: 0 4px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.kartu {
+  padding: 24px 26px;
+  border: var(--garis);
+  border-radius: var(--radius);
+  box-shadow: 6px 6px 0 var(--tinta);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.kartu:hover { transform: translate(-3px, -3px); box-shadow: 9px 9px 0 var(--tinta); }
+
+.kartu h2 {
+  display: inline-block;
+  margin-bottom: 14px;
+  padding: 2px 16px;
+  font-size: 1.35rem;
+  background: #fff;
+  border: var(--garis);
+  border-radius: 999px;
+}
+
+.about     { background: var(--kuning); }
+.kontak    { background: var(--mint); }
+.prestasi  { background: var(--koral); }
+.pendidikan{ background: var(--biru); }
+.cita      { background: var(--ungu); color: #000000; grid-column: 1 / -1; }
+
+/* Kontak */
+.kontak ul { list-style: none; display: grid; gap: 10px; }
+.label {
+  display: inline-block;
+  min-width: 96px;
+  margin-right: 8px;
+  padding: 0 12px;
+  font-weight: 800;
+  text-align: center;
+  background: #fff;
+  border: 2px solid var(--tinta);
+  border-radius: 999px;
+}
+
+/* Prestasi dan hobi */
+.daftar-prestasi { padding-left: 1.2rem; margin-bottom: 16px; font-weight: 600; }
+.chips { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; }
+.chips li {
+  padding: 2px 16px;
+  font-weight: 800;
+  background: #fff;
+  border: 2px solid var(--tinta);
+  border-radius: 999px;
+}
+.chips li:nth-child(2) { background: var(--kuning); }
+.chips li:nth-child(3) { background: var(--mint); }
+.chips li:nth-child(4) { background: var(--biru); }
+
+/* Pendidikan */
+.timeline { list-style: none; position: relative; padding-left: 28px; }
+.timeline::before {
+  content: "";
+  position: absolute;
+  left: 8px; top: 8px; bottom: 8px;
+  width: 3px;
+  background: var(--tinta);
+}
+.timeline li { position: relative; display: flex; flex-direction: column; margin-bottom: 14px; }
+.timeline li:last-child { margin-bottom: 0; }
+.timeline li::before {
+  content: "";
+  position: absolute;
+  left: -28px; top: 5px;
+  width: 19px; height: 19px;
+  background: var(--kuning);
+  border: var(--garis);
+  border-radius: 50%;
+}
+.timeline span { font-size: 0.9rem; font-weight: 600; }
+
+/* Cita-cita */
+.cita p { font-size: 1.2rem; max-width: 62ch; }
+
+/* ---------- Footer ---------- */
+.kaki {
+  max-width: 960px;
+  margin: 0 auto 32px;
+  padding: 16px;
+  text-align: center;
+  font-weight: 800;
+  background: var(--kuning);
+  border: var(--garis);
+  border-radius: var(--radius);
+  box-shadow: 6px 6px 0 var(--tinta);
+}
+
+/* ---------- Responsif ---------- */
+@media (max-width: 720px) {
+  .hero { flex-direction: column; text-align: center; margin: 16px 12px 0; padding: 28px 20px; }
+  .konten { grid-template-columns: 1fr; margin: 24px 12px; padding: 0; }
+  .kaki { margin: 0 12px 24px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kartu { transition: none; }
+}
+
+:focus-visible { outline: 3px solid var(--tinta); outline-offset: 3px; }
