@@ -1,0 +1,44 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #f4f7fc;
+  color: #17233f;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 40px;
+  background: white;
+}
+
+header h1 {
+  font-size: 24px;
+}
+.navbar {
+  display: flex;
+  flex-direction: row;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 20px;
+  white-space: nowrap;
+}
+nav a {
+  color: #245db5;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.card {
+  margin-top: 25px;
+  padding: 30px;
+  border: 1px solid #dce5f5;
+  border-radius: 15px;
+  background: white;
+}
