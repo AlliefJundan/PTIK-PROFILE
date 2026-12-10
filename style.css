@@ -1,3 +1,4 @@
+/* ===== PENGATURAN DASAR ===== */
 * {
   margin: 0;
   padding: 0;
@@ -6,39 +7,171 @@
 
 body {
   font-family: Arial, sans-serif;
-  background: #f4f7fc;
-  color: #17233f;
+  color: #1c2540;
+  background: #ffffff;
 }
 
-header {
-  display: flex;
+/* ===== NAVBAR ===== */
+.navbar {
+  display: flex;                  /* logo di kiri, menu di kanan */
   justify-content: space-between;
   align-items: center;
-  padding: 20px 40px;
-  background: white;
+  padding: 20px 50px;
 }
 
-header h1 {
-  font-size: 24px;
+.logo {
+  font-size: 26px;
+  font-weight: bold;
+  color: #101c4a;
 }
-.navbar {
-  display: flex;
-  flex-direction: row;
-  justify-content: flex-end;
-  align-items: center;
-  gap: 20px;
-  white-space: nowrap;
-}
-nav a {
-  color: #245db5;
+
+.menu {
+  color: #2456b3;
   font-weight: bold;
   text-decoration: none;
+  border-bottom: 4px solid #2456b3;  /* garis bawah biru */
+  padding-bottom: 6px;
 }
 
-.card {
-  margin-top: 25px;
-  padding: 30px;
-  border: 1px solid #dce5f5;
+/* ===== HERO ===== */
+.hero {
+  display: flex;                  /* teks di kiri, laptop di kanan */
+  justify-content: space-between;
+  align-items: center;
+  padding: 50px 100px;
+  background: #d6e4ff;
+  border-radius: 0 0 25px 25px;
+}
+
+.hero h1 {
+  font-size: 60px;
+  color: #101c4a;
+}
+
+.badge {
+  display: inline-block;
+  margin: 10px 0 15px;
+  padding: 5px 30px;
+  font-size: 40px;
+  font-weight: bold;
+  color: white;
+  background: #2456b3;
+  border-radius: 50px;            /* bikin bentuk pil */
+}
+
+.hero p {
+  max-width: 450px;
+  font-size: 18px;
+  line-height: 1.6;
+}
+
+.laptop {
+  width: 280px;
+  height: 180px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 60px;
+  font-weight: bold;
+  color: white;
+  background: #4e68b8;
+  border: 10px solid #1b2d73;
+  border-radius: 12px;
+}
+
+/* ===== ANGGOTA ===== */
+.anggota {
+  padding: 40px 50px;
+  text-align: center;
+}
+
+.anggota h2 {
+  display: inline-block;
+  margin-bottom: 30px;
+  padding: 8px 40px;
+  font-size: 30px;
+  color: #101c4a;
+  background: #e4edff;
   border-radius: 15px;
+}
+
+.daftar-kartu {
+  display: flex;                  /* 3 kartu berjajar ke samping */
+  justify-content: center;
+  gap: 30px;
+}
+
+.kartu {
+  width: 300px;
+  padding: 20px;
   background: white;
+  border: 1px solid #dfe7f5;
+  border-radius: 20px;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+.kartu p {
+  font-size: 14px;
+  font-weight: bold; ;
+}
+
+.foto {
+  width: 150px;
+  height: 150px;
+  margin: 0 auto 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 60px;
+  font-weight: bold;
+  color: #2456b3;
+  background: #c7dbff;
+  border-radius: 50%;             /* bikin bulat */
+}
+
+img.foto {
+  object-fit: cover;              /* kalau pakai <img>, foto tidak gepeng */
+}
+
+.kartu h3 {
+  font-size: 20px;
+  color: #101c4a;
+}
+
+.kartu p {
+  margin: 5px 0 15px;
+}
+
+.tombol {
+  display: inline-block;
+  padding: 10px 30px;
+  color: white;
+  background: #2456b3;
+  text-decoration: none;
+  border-radius: 50px;
+}
+
+.tombol:hover {
+  background: #1b3f8a;            /* berubah warna saat disentuh mouse */
+}
+
+/* ===== FOOTER ===== */
+.footer {
+  padding: 30px;
+  text-align: center;
+  color: white;
+  background: #263558;
+}
+
+/* ===== TAMPILAN HP ===== */
+@media (max-width: 800px) {
+  .hero {
+    flex-direction: column;
+    padding: 30px 20px;
+    gap: 30px;
+  }
+  .daftar-kartu {
+    flex-direction: column;
+    align-items: center;
+  }
 }
