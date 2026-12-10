@@ -41,9 +41,59 @@ body {
 
 a { color: inherit; }
 
+html { scroll-behavior: smooth; }
+
 :focus-visible {
     outline: 3px solid var(--blue-100);
     outline-offset: 3px;
+}
+
+.site-nav {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    padding: 12px clamp(16px, 4vw, 48px);
+    color: var(--white);
+    background: var(--blue-900);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.site-brand {
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    text-decoration: none;
+}
+
+.site-links {
+    display: flex;
+    align-items: center;
+    gap: clamp(16px, 3vw, 40px);
+}
+
+.site-nav a {
+    padding: 6px 4px;
+    font-size: 0.875rem;
+    font-weight: 800;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.site-nav a:hover {
+    color: var(--blue-100);
+}
+
+.site-nav :focus-visible {
+    outline-color: var(--blue-100);
+}
+
+.hero,
+.section,
+.footer {
+    scroll-margin-top: 6rem;
 }
 
 .sr-only {
@@ -343,6 +393,19 @@ a { color: inherit; }
 
 /* ---------- Layar kecil ---------- */
 @media (max-width: 759px) {
+    .site-nav {
+        padding: 10px 12px;
+    }
+
+    .site-links {
+        gap: clamp(8px, 3vw, 20px);
+    }
+
+    .site-nav a {
+        padding: 6px 2px;
+        font-size: 0.75rem;
+    }
+
     /* Foto selebar layar, nama pindah ke depan foto */
     .hero h1 {
         z-index: 3;
@@ -382,6 +445,7 @@ a { color: inherit; }
 
 /* ---------- Kurangi gerakan ---------- */
 @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
     .photo { animation: none; }
     .photo img { transition-duration: 0.01ms; }
     .btn { transition: none; }
