@@ -28,6 +28,49 @@ h1, h2 {
   line-height: 1.15;
 }
 
+.site-header {
+  max-width: 960px;
+  margin: 28px auto 0;
+  padding: 14px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  background: #fff;
+  border: var(--garis);
+  border-radius: var(--radius);
+  box-shadow: 6px 6px 0 var(--tinta);
+}
+
+.site-header h1 { font-size: 1.75rem; }
+
+.navbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 10px;
+}
+.navbar a {
+  padding: 5px 14px;
+  color: var(--tinta);
+  font-weight: 800;
+  text-decoration: none;
+  white-space: nowrap;
+  background: var(--kuning);
+  border: 2px solid var(--tinta);
+  border-radius: 999px;
+  box-shadow: 3px 3px 0 var(--tinta);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.navbar a:nth-child(2) { background: var(--mint); }
+.navbar a:nth-child(3) { background: var(--biru); }
+.navbar a:nth-child(4) { background: var(--koral); }
+.navbar a:hover {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 var(--tinta);
+}
+
 /* ---------- Header ---------- */
 .hero {
   max-width: 960px;
@@ -185,6 +228,8 @@ h1, h2 {
 
 /* ---------- Responsif ---------- */
 @media (max-width: 720px) {
+  .site-header { flex-direction: column; margin: 16px 12px 0; }
+  .navbar { justify-content: center; }
   .hero { flex-direction: column; text-align: center; margin: 16px 12px 0; padding: 28px 20px; }
   .konten { grid-template-columns: 1fr; margin: 24px 12px; padding: 0; }
   .kaki { margin: 0 12px 24px; }
@@ -192,6 +237,7 @@ h1, h2 {
 
 @media (prefers-reduced-motion: reduce) {
   .kartu { transition: none; }
+  .navbar a { transition: none; }
 }
 
 :focus-visible { outline: 3px solid var(--tinta); outline-offset: 3px; }
