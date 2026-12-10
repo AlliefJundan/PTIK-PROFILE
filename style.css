@@ -7,11 +7,10 @@
 
 body {
   font-family: Arial, sans-serif;
-  color: #1c2540;
+  color: #401c1c;
   background: #ffffff;
 }
 
-/* ===== NAVBAR ===== */
 .navbar {
   display: flex;                  /* logo di kiri, menu di kanan */
   justify-content: space-between;
@@ -22,14 +21,14 @@ body {
 .logo {
   font-size: 26px;
   font-weight: bold;
-  color: #101c4a;
+  color: #4a1010;
 }
 
 .menu {
-  color: #2456b3;
+  color: #b32424;
   font-weight: bold;
   text-decoration: none;
-  border-bottom: 4px solid #2456b3;  /* garis bawah biru */
+  border-bottom: 4px solid #b32424;  /* garis bawah biru */
   padding-bottom: 6px;
 }
 
@@ -39,13 +38,13 @@ body {
   justify-content: space-between;
   align-items: center;
   padding: 50px 100px;
-  background: #d6e4ff;
+  background: #ffd6d6;
   border-radius: 0 0 25px 25px;
 }
 
 .hero h1 {
   font-size: 60px;
-  color: #101c4a;
+  color: #4a1010;
 }
 
 .badge {
@@ -55,7 +54,7 @@ body {
   font-size: 40px;
   font-weight: bold;
   color: white;
-  background: #2456b3;
+  background: #b32424;
   border-radius: 50px;            /* bikin bentuk pil */
 }
 
@@ -74,12 +73,12 @@ body {
   font-size: 60px;
   font-weight: bold;
   color: white;
-  background: #4e68b8;
-  border: 10px solid #1b2d73;
+  background: #b84e4e;
+  border: 10px solid #731b1b;
   border-radius: 12px;
 }
 
-/* ===== ANGGOTA ===== */
+
 .anggota {
   padding: 40px 50px;
   text-align: center;
@@ -90,13 +89,13 @@ body {
   margin-bottom: 30px;
   padding: 8px 40px;
   font-size: 30px;
-  color: #101c4a;
-  background: #e4edff;
+  color: #4a1010;
+  background: #ffe4e4;
   border-radius: 15px;
 }
 
 .daftar-kartu {
-  display: flex;                  /* 3 kartu berjajar ke samping */
+  display: flex;                  
   justify-content: center;
   gap: 30px;
 }
@@ -124,7 +123,7 @@ body {
   justify-content: center;
   font-size: 60px;
   font-weight: bold;
-  color: #2456b3;
+  color: #b32424;
   background: #c7dbff;
   border-radius: 50%;             /* bikin bulat */
 }
@@ -135,7 +134,7 @@ img.foto {
 
 .kartu h3 {
   font-size: 20px;
-  color: #101c4a;
+  color: #4a1010;
 }
 
 .kartu p {
@@ -146,24 +145,24 @@ img.foto {
   display: inline-block;
   padding: 10px 30px;
   color: white;
-  background: #2456b3;
+  background: #b32424;
   text-decoration: none;
   border-radius: 50px;
 }
 
 .tombol:hover {
-  background: #1b3f8a;            /* berubah warna saat disentuh mouse */
+  background: #8a1b1b;            
 }
 
-/* ===== FOOTER ===== */
+
 .footer {
   padding: 30px;
   text-align: center;
   color: white;
-  background: #263558;
+  background: #582626;
 }
 
-/* ===== TAMPILAN HP ===== */
+
 @media (max-width: 800px) {
   .hero {
     flex-direction: column;
